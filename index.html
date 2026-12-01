@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PINKGLASS — Glow All Night | Clean Beauty &amp; Makeup</title>
+  <meta name="description" content="Vegan, cruelty-free makeup for every shade and every night out. Shop Pinkglass holiday sets, glow sticks, jelly tints, and find your perfect shade.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to products</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announce-bar" role="region" aria-label="Promotions">
+    <p>
+      Holiday Sets: extra 20% off at checkout <span class="sep" aria-hidden="true">|</span>
+      <button class="announce-link" id="announce-shop" type="button">Shop now</button>
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a class="brand-wrap" href="#top" id="brand-logo" aria-label="Pinkglass Home">
+          <span class="pill-logo-badge" id="pill-logo-badge" aria-hidden="true">
+            <svg id="pill-logo-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </span>
+          <span class="brand-logo">PINKGLASS</span>
+        </a>
+      </div>
+
+      <nav class="main-nav pill-nav-track" id="pill-nav-track" aria-label="Primary categories">
+        <ul class="pill-nav-list" role="menubar">
+          <li role="none"><button class="pill-item accent-pink" data-nav="New Sticks" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">New Sticks</span><span class="pill-label-hover" aria-hidden="true">New Sticks</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="Best Sellers" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Best Sellers</span><span class="pill-label-hover" aria-hidden="true">Best Sellers</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="Face" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Face</span><span class="pill-label-hover" aria-hidden="true">Face</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="Lips" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Lips</span><span class="pill-label-hover" aria-hidden="true">Lips</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="Eyes" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Eyes</span><span class="pill-label-hover" aria-hidden="true">Eyes</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="Sets" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Sets</span><span class="pill-label-hover" aria-hidden="true">Sets</span></span></button></li>
+          <li role="none"><button class="pill-item" data-nav="All" type="button" role="menuitem"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Shop All</span><span class="pill-label-hover" aria-hidden="true">Shop All</span></span></button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="rewards-btn" id="rewards-btn" type="button" aria-label="Pinkglass Rewards">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span>Rewards</span>
+        </button>
+
+        <button class="icon-btn" id="search-toggle" type="button" aria-label="Search products" aria-expanded="false" aria-controls="search-panel">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button class="icon-btn" id="wishlist-btn" type="button" aria-label="Saved items">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-dot" id="wish-count">0</span>
+        </button>
+
+        <button class="icon-btn" id="account-btn" type="button" aria-label="Account and orders">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+
+        <button class="icon-btn bag-btn" id="cart-btn" type="button" aria-label="Shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="bag-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Quick Search Panel -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="search-panel-inner">
+        <div class="search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="Search jelly tints, glow sticks, lip sets, shades..." aria-label="Search products">
+          <button class="clear-search" id="clear-search" type="button" hidden>Clear</button>
+        </div>
+        <div class="quick-tags" aria-label="Popular searches">
+          <span>Popular:</span>
+          <button type="button" class="tag-pill" data-q="Jelly">Jelly Tint</button>
+          <button type="button" class="tag-pill" data-q="Glow">Glow Stick</button>
+          <button type="button" class="tag-pill" data-q="Lips">Lip Set</button>
+          <button type="button" class="tag-pill" data-q="Highlighter">Highlighter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <button class="nav-link accent-pink" data-nav="New Sticks" type="button">New Sticks</button>
+      <button class="nav-link" data-nav="Best Sellers" type="button">Best Sellers</button>
+      <button class="nav-link" data-nav="Face" type="button">Face</button>
+      <button class="nav-link" data-nav="Lips" type="button">Lips</button>
+      <button class="nav-link" data-nav="Eyes" type="button">Eyes</button>
+      <button class="nav-link" data-nav="Sets" type="button">Sets</button>
+      <button class="nav-link" data-nav="All" type="button">Shop All</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow hero-anim" style="--d:0ms">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>LIMITED EDITION</span>
+          </div>
+          <h1 class="hero-title hero-anim" id="hero-title" style="--d:90ms">
+            Holiday sets that<br>
+            <span class="pink-glow-text">glow</span> all night.
+          </h1>
+          <p class="hero-desc hero-anim" style="--d:180ms">
+            Our most-loved sticks, lips and cheeks, bundled into gift-ready sets. Layer them, last 8 hours, and take them anywhere.
+          </p>
+          <div class="hero-ctas hero-anim" style="--d:260ms">
+            <button class="btn btn-pink btn-lg" id="hero-shop-btn" type="button">
+              <span>Shop holiday sets</span>
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="btn btn-outline btn-lg" id="hero-shade-btn" type="button">
+              Find my shade
+            </button>
+          </div>
+          <div class="hero-footnote hero-anim" style="--d:340ms">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            <span>Vegan, cruelty-free and clean formulas</span>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--d:160ms">
+          <div class="hero-image-card">
+            <img
+              src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85"
+              data-fb="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85"
+              alt="Model wearing Pinkglass glowing dewy cheek and lip gloss"
+              width="600"
+              height="680"
+            >
+            <div class="hero-shimmer" aria-hidden="true"></div>
+          </div>
+
+          <div class="floating-wear-badge">
+            <div class="wear-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>8-hour wear</strong>
+              <span>Stays put through the night</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Blush Trust Strip -->
+    <section class="trust-strip reveal" aria-label="Customer guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Free returns for 30 days</span>
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Free shipping over $50</span>
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          <span>Free shade matching</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid Section: Fresh this week -->
+    <section class="shop-section" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">NEW DROP</span>
+            <h2 class="section-title" id="shop-title">Fresh this week</h2>
+          </div>
+          <button class="view-all-btn" id="view-all-btn" type="button">
+            <span>View all</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- Easy-to-use Filter & Sort Controls -->
+        <div class="filter-bar reveal">
+          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter by category"></div>
+          <div class="filter-tools">
+            <button class="saved-filter-btn" id="saved-filter-btn" type="button" aria-pressed="false">
+              <span>♡ Saved only</span>
+            </button>
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filter-status" id="active-filter-status" hidden></div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Shade Finder Banner -->
+    <section class="shade-section reveal" id="shade-finder" aria-labelledby="shade-title">
+      <div class="container">
+        <div class="shade-card">
+          <div class="shade-copy">
+            <span class="shade-eyebrow">SHADE FINDER</span>
+            <h2 class="shade-title" id="shade-title">Not sure which shade is yours?</h2>
+            <p class="shade-desc">
+              Answer four quick questions about your skin tone and undertone. We'll match you to your perfect shade in under a minute.
+            </p>
+            <button class="btn btn-white btn-lg" id="start-quiz-btn" type="button">
+              <span>Start the quiz</span>
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div class="shade-swatches-grid" aria-label="Sample skin tone shades">
+            <button type="button" class="skin-tile" data-tone="Fair" style="--tone:#f7decb" title="Fair Porcelain — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Light" style="--tone:#e5b28a" title="Light Warm — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Tan" style="--tone:#b6784e" title="Golden Tan — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Deep" style="--tone:#6c4329" title="Rich Espresso — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Fair" style="--tone:#efc7b0" title="Fair Rosy — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Medium" style="--tone:#d39472" title="Medium Neutral — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Tan" style="--tone:#9b5e38" title="Warm Bronze — click to match"></button>
+            <button type="button" class="skin-tile" data-tone="Deep" style="--tone:#4b2b18" title="Deep Cocoa — click to match"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top">PINKGLASS</a>
+          <p>Vegan, cruelty-free makeup for every shade and every night out.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" id="newsletter-email" placeholder="Your email" aria-label="Email address for newsletter" required>
+            <button type="submit" class="btn btn-pink btn-sm">Join</button>
+          </form>
+        </div>
+
+        <div class="footer-col">
+          <h3>Shop</h3>
+          <ul>
+            <li><button type="button" class="footer-link" data-nav="Face">Face</button></li>
+            <li><button type="button" class="footer-link" data-nav="Lips">Lips</button></li>
+            <li><button type="button" class="footer-link" data-nav="Eyes">Eyes</button></li>
+            <li><button type="button" class="footer-link" data-nav="Sets">Sets</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Help</h3>
+          <ul>
+            <li><button type="button" class="footer-link" data-info="shipping">Shipping</button></li>
+            <li><button type="button" class="footer-link" data-info="returns">Returns</button></li>
+            <li><button type="button" class="footer-link" id="footer-shade-link">Shade finder</button></li>
+            <li><button type="button" class="footer-link" data-info="contact">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><button type="button" class="footer-link" data-info="story">Our story</button></li>
+            <li><button type="button" class="footer-link" data-info="ingredients">Ingredients</button></li>
+            <li><button type="button" class="footer-link" data-info="careers">Careers</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-social" aria-label="Social links">
+          <a href="#top" aria-label="Instagram" class="social-icon" data-social="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#top" aria-label="TikTok" class="social-icon" data-social="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+          <a href="#top" aria-label="Pinterest" class="social-icon" data-social="Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 20l2.5-7.5"/><path d="M10.5 14.5c.8.8 2.2 1 3.3.3 1.4-.9 1.9-2.8 1.2-4.4-.7-1.7-2.6-2.5-4.3-2-1.8.5-2.9 2.3-2.5 4.1"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Pinkglass Beauty. All rights reserved.</p>
+        <div class="footer-legal">
+          <button type="button" class="legal-link" data-info="privacy">Privacy</button>
+          <button type="button" class="legal-link" data-info="terms">Terms</button>
+          <button type="button" class="legal-link" data-info="accessibility">Accessibility</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Slide-over Shopping Bag Drawer -->
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h2>Your bag</h2>
+        <span class="drawer-count" id="drawer-count">0 items</span>
+      </div>
+      <button class="close-btn" id="drawer-close" type="button" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shipping-text">Free shipping over $50.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shipping-fill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="drawer-items"></div>
+
+    <div class="drawer-footer">
+      <div class="totals-block" id="drawer-totals"></div>
+      <button class="btn btn-black btn-full" id="checkout-btn" type="button">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Universal Modal (Product Detail, Shade Finder Quiz, Checkout, Rewards, Account, Info) -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+
+  <!-- Floating Back-to-top Button -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Live Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
