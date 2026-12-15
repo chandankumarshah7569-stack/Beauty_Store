@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse — Overview | PINKGLASS Analytics</title>
+  <meta name="description" content="Pulse product analytics and admin dashboard for PINKGLASS Beauty Store.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ground: #0e0f14;
+      --surface: #16181f;
+      --surface-hero: #1b1e27;
+      --surface-sunken: #111319;
+      --border: #262a35;
+      --border-warm: rgba(236, 72, 153, 0.35);
+      --fuchsia: #ec4899;
+      --fuchsia-deep: #db2777;
+      --fuchsia-soft: rgba(236, 72, 153, 0.14);
+      --teal: #2dd4bf;
+      --amber: #f5b544;
+      --violet: #8b7cff;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --bone: #f2f3f7;
+      --grey: #a6abb8;
+      --muted: #6b7180;
+      --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --tile-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.7), 0 22px 50px -20px rgba(0, 0, 0, 0.8);
+      --tile-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    [data-theme="light"] {
+      --ground: #f4f5f8;
+      --surface: #ffffff;
+      --surface-hero: #ffffff;
+      --surface-sunken: #eceef3;
+      --border: #e2e5ed;
+      --border-warm: rgba(236, 72, 153, 0.45);
+      --bone: #111319;
+      --grey: #4b5162;
+      --muted: #767d8f;
+      --tile-shadow: 0 10px 26px -14px rgba(17, 19, 25, 0.12), 0 18px 40px -20px rgba(17, 19, 25, 0.08);
+      --tile-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(244, 245, 248, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ground);
+      color: var(--grey);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    .pulse-mob-btn {
+      display: grid;
+    }
+
+    .pulse-mob-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (min-width: 768px) {
+      .pulse-mob-btn,
+      .pulse-mob-nav {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
+      .topbar-left { gap: 10px; }
+      .topbar-right { gap: 6px; }
+      .icon-circle-btn, .avatar-circle { width: 32px; height: 32px; flex-shrink: 0; }
+      .main-wrap { padding: 20px 14px 44px; }
+      .date-pill { display: none !important; }
+    }
+
+    .pulse-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pulse-footer a {
+      color: var(--grey);
+      text-decoration: none;
+    }
+
+    .pulse-footer a:hover {
+      color: var(--fuchsia);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--bone);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tile {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--fuchsia);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--bone);
+    }
+
+    .nav-link.active {
+      background: var(--fuchsia-soft);
+      color: var(--fuchsia);
+      box-shadow: inset 0 1px 0 rgba(236, 72, 153, 0.18);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      width: 190px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--fuchsia);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--bone);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 640px) {
+      .search-box {
+        display: none;
+      }
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      color: var(--grey);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-circle-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--grey);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--fuchsia);
+      border: 1.5px solid var(--surface);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface-hero);
+      border: 1px solid var(--border);
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Page Header Row */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      margin: 0 0 4px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--bone);
+      line-height: 1.15;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface-hero);
+      color: var(--bone);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+      color: var(--bone);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--fuchsia);
+      border: 1px solid var(--fuchsia);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--fuchsia-deep);
+    }
+
+    /* 4-Column Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .span-2x2 {
+        grid-column: span 2;
+      }
+      .span-3x1 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: minmax(176px, auto);
+      }
+      .span-2x2 {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .span-1x2 {
+        grid-column: span 1;
+        grid-row: span 2;
+      }
+      .span-3x1 {
+        grid-column: span 3;
+        grid-row: span 1;
+      }
+    }
+
+    /* Bento Tile */
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--tile-highlight), var(--tile-shadow);
+      transition: transform 0.35s var(--ease-spring), border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-warm);
+    }
+
+    .tile-hero {
+      background: var(--surface-hero);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tile-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Delta Pill */
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .delta-up {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .delta-down {
+      color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    /* Revenue Hero */
+    .hero-metric-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .hero-number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--bone);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mini-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-toggle button.active {
+      background: var(--surface);
+      color: var(--bone);
+    }
+
+    .chart-wrap {
+      position: relative;
+      flex: 1;
+      margin-top: 18px;
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .anchored-tooltip {
+      position: absolute;
+      left: 71.5%;
+      top: 10%;
+      transform: translateX(-62%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .anchored-tooltip {
+        transform: translateX(-50%);
+      }
+    }
+
+    .tooltip-chip {
+      background: var(--ground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--bone);
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .tooltip-stem {
+      width: 1px;
+      height: 16px;
+      background: var(--fuchsia);
+    }
+
+    /* KPI Stat Tiles */
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--bone);
+      letter-spacing: -0.02em;
+      margin: 10px 0 8px;
+    }
+
+    .kpi-chart-bottom {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .kpi-chart-bottom svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    /* Live Activity Feed */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    .activity-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 310px;
+      padding-right: 4px;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(38, 42, 53, 0.55);
+    }
+
+    .activity-row:last-child {
+      border-bottom: none;
+    }
+
+    .act-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .act-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .act-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bone);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .act-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Traffic Sources Donut */
+    .donut-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 18px auto 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .donut-total {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--bone);
+      line-height: 1.1;
+    }
+
+    .donut-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--grey);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    /* MRR Goal Gauge */
+    .gauge-tile {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .gauge-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--bone);
+    }
+
+    .gauge-current {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--bone);
+      margin-top: 4px;
+    }
+
+    /* Top Pages Table */
+    .view-all-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fuchsia);
+      text-decoration: none;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .table-scroll {
+      margin-top: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pages-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+    }
+
+    .pages-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pages-table th.num,
+    .pages-table td.num {
+      text-align: right;
+    }
+
+    .pages-table td {
+      padding: 9px 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--grey);
+      border-bottom: 1px solid rgba(38, 42, 53, 0.5);
+    }
+
+    .pages-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pages-table td.page-path {
+      color: var(--bone);
+      font-weight: 500;
+    }
+
+    .trend-cell {
+      width: 84px;
+      text-align: right;
+    }
+
+    .trend-cell svg {
+      width: 68px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <!-- Slim Sticky Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-circle-btn pulse-mob-btn" id="pulse-mob-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="pulse-mob-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="pulse.html" class="brand" aria-label="Pulse Dashboard Home">
+          <span class="brand-tile" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Pulse</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#" class="nav-link active">Overview</a>
+          <a href="#" class="nav-link">Audiences</a>
+          <a href="#" class="nav-link">Revenue</a>
+          <a href="#" class="nav-link">Products</a>
+          <a href="#" class="nav-link">Orders</a>
+          <a href="#" class="nav-link">Reports</a>
+          <a href="index.html" class="nav-link">Storefront</a>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <label class="search-box" aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7180" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="pulse-search" type="text" placeholder="Search...">
+          <span class="kbd-hint">/</span>
+        </label>
+        <button type="button" class="date-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Last 30 days</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button type="button" class="icon-circle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="icon-circle-btn" aria-label="Notifications">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bell-dot" aria-hidden="true"></span>
+        </button>
+        <div class="avatar-circle" aria-label="User profile">AD</div>
+      </div>
+    </div>
+    <nav class="pulse-mob-nav" id="pulse-mob-nav" aria-label="Mobile navigation" hidden>
+      <a href="#" class="nav-link active" data-mob-nav="Overview">Overview</a>
+      <a href="#" class="nav-link" data-mob-nav="Audiences">Audiences</a>
+      <a href="#" class="nav-link" data-mob-nav="Revenue">Revenue</a>
+      <a href="#" class="nav-link" data-mob-nav="Products">Products</a>
+      <a href="#" class="nav-link" data-mob-nav="Orders">Orders</a>
+      <a href="#" class="nav-link" data-mob-nav="Reports">Reports</a>
+      <a href="index.html" class="nav-link">Storefront</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Page Header Row -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Overview</h1>
+        <p class="page-subtitle">PRODUCT ANALYTICS - UPDATED 4 MIN AGO</p>
+      </div>
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="Granularity">
+          <button type="button" class="seg-btn">Day</button>
+          <button type="button" class="seg-btn active">Week</button>
+          <button type="button" class="seg-btn">Month</button>
+        </div>
+        <button type="button" class="btn-ghost" id="reset-dashboard-btn" style="color: var(--rose); border-color: rgba(251,113,133,0.35);">Reset Dashboard</button>
+        <button type="button" class="btn-ghost">Export</button>
+        <button type="button" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New dashboard</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Column Bento Grid (Overview) -->
+    <section class="bento-grid" id="view-overview" aria-label="Analytics overview">
+      <!-- 1. Revenue Hero Tile (2x2) -->
+      <article class="tile tile-hero span-2x2">
+        <div class="tile-head">
+          <div>
+            <p class="eyebrow">TOTAL REVENUE</p>
+            <div class="hero-metric-row">
+              <p class="hero-number">$128,940</p>
+              <span class="delta-pill delta-up">&#9650; +14.2%</span>
+            </div>
+          </div>
+          <div class="mini-toggle" role="group" aria-label="Revenue range">
+            <button type="button">12M</button>
+            <button type="button" class="active">30D</button>
+            <button type="button">7D</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="anchored-tooltip">
+            <div class="tooltip-chip">Oct 7 - $118,420</div>
+            <div class="tooltip-stem"></div>
+          </div>
+          <svg viewBox="0 0 560 220" preserveAspectRatio="none" aria-label="Revenue area chart">
+            <defs>
+              <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Horizontal gridlines -->
+            <line x1="48" y1="20" x2="552" y2="20" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="73" x2="552" y2="73" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="126" x2="552" y2="126" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="180" x2="552" y2="180" stroke="#262a35" stroke-width="1"/>
+
+            <!-- Y-axis labels -->
+            <text x="0" y="24" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">$120k</text>
+            <text x="6" y="77" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">$80k</text>
+            <text x="6" y="130" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">$40k</text>
+            <text x="20" y="184" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">$0</text>
+
+            <!-- Area fill edge to edge to final tick -->
+            <path d="M48,144 C105,134 135,118 174,112 C220,104 252,86 300,88 C348,90 375,44 400,32 C445,16 498,28 552,18 L552,180 L48,180 Z" fill="url(#revGrad)"/>
+            <!-- Fuchsia 2px line -->
+            <path d="M48,144 C105,134 135,118 174,112 C220,104 252,86 300,88 C348,90 375,44 400,32 C445,16 498,28 552,18" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Ringed marker at Oct 7 -->
+            <circle cx="400" cy="32" r="6" fill="#1b1e27" stroke="#ec4899" stroke-width="2.5"/>
+
+            <!-- X-axis labels -->
+            <text x="48" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep 15</text>
+            <text x="156" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep 22</text>
+            <text x="278" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep 29</text>
+            <text x="384" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Oct 7</text>
+            <text x="512" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Oct 14</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 2. Active Users Stat Tile (1x1) -->
+      <article class="tile">
+        <p class="eyebrow">ACTIVE USERS</p>
+        <p class="kpi-value">48,209</p>
+        <div>
+          <span class="delta-pill delta-up">&#9650; +8.1%</span>
+        </div>
+        <div class="kpi-chart-bottom">
+          <svg viewBox="0 0 220 44" preserveAspectRatio="none" aria-label="Active users sparkline">
+            <polyline fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,36 28,31 56,34 84,22 112,26 140,15 168,18 194,9 220,5"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 3. Conversion Rate Stat Tile (1x1) -->
+      <article class="tile">
+        <p class="eyebrow">CONVERSION RATE</p>
+        <p class="kpi-value">4.36%</p>
+        <div>
+          <span class="delta-pill delta-up">&#9650; +0.4pt</span>
+        </div>
+        <div class="kpi-chart-bottom">
+          <svg viewBox="0 0 220 44" preserveAspectRatio="none" aria-label="Conversion rate micro bars">
+            <rect x="4" y="24" width="22" height="20" rx="4" fill="#f5b544" opacity="0.45"/>
+            <rect x="35" y="18" width="22" height="26" rx="4" fill="#f5b544" opacity="0.52"/>
+            <rect x="66" y="22" width="22" height="22" rx="4" fill="#f5b544" opacity="0.58"/>
+            <rect x="97" y="14" width="22" height="30" rx="4" fill="#f5b544" opacity="0.65"/>
+            <rect x="128" y="16" width="22" height="28" rx="4" fill="#f5b544" opacity="0.72"/>
+            <rect x="159" y="10" width="22" height="34" rx="4" fill="#f5b544" opacity="0.82"/>
+            <rect x="190" y="4" width="22" height="40" rx="4" fill="#f5b544" opacity="1"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 4. Live Activity Feed Tile (1x2 tall) -->
+      <article class="tile span-1x2">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;">Live activity</p>
+          <span class="live-badge"><span class="live-dot"></span>live</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-row">
+            <span class="act-avatar">AK</span>
+            <div class="act-body">
+              <div class="act-title">Upgraded to Pro</div>
+              <div class="act-time">Just now</div>
+            </div>
+            <span class="status-dot" style="background: var(--green);" title="Upgraded"></span>
+          </div>
+          <div class="activity-row">
+            <span class="act-avatar">ML</span>
+            <div class="act-body">
+              <div class="act-title">New signup</div>
+              <div class="act-time">2m ago</div>
+            </div>
+            <span class="status-dot" style="background: var(--fuchsia);" title="New signup"></span>
+          </div>
+          <div class="activity-row">
+            <span class="act-avatar">TR</span>
+            <div class="act-body">
+              <div class="act-title">Payment failed</div>
+              <div class="act-time">5m ago</div>
+            </div>
+            <span class="status-dot" style="background: var(--rose);" title="Payment failed"></span>
+          </div>
+          <div class="activity-row">
+            <span class="act-avatar">SN</span>
+            <div class="act-body">
+              <div class="act-title">Workspace created</div>
+              <div class="act-time">11m ago</div>
+            </div>
+            <span class="status-dot" style="background: var(--teal);" title="Workspace created"></span>
+          </div>
+          <div class="activity-row">
+            <span class="act-avatar">DW</span>
+            <div class="act-body">
+              <div class="act-title">Plan downgraded</div>
+              <div class="act-time">18m ago</div>
+            </div>
+            <span class="status-dot" style="background: var(--amber);" title="Plan downgraded"></span>
+          </div>
+          <div class="activity-row">
+            <span class="act-avatar">EC</span>
+            <div class="act-body">
+              <div class="act-title">New signup</div>
+              <div class="act-time">24m ago</div>
+            </div>
+            <span class="status-dot" style="background: var(--fuchsia);" title="New signup"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Traffic Sources Donut Tile (1x2 tall) -->
+      <article class="tile span-1x2">
+        <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;">Traffic sources</p>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" width="176" height="176" aria-label="Traffic sources donut chart">
+            <g transform="rotate(-90 60 60)" fill="none" stroke-width="14">
+              <!-- Circumference = 2 * pi * 46 = 289.027 -->
+              <circle cx="60" cy="60" r="46" stroke="#2dd4bf" stroke-dasharray="118.5 289.03" stroke-dashoffset="0"/>
+              <circle cx="60" cy="60" r="46" stroke="#ec4899" stroke-dasharray="80.93 289.03" stroke-dashoffset="-118.5"/>
+              <circle cx="60" cy="60" r="46" stroke="#f5b544" stroke-dasharray="52.03 289.03" stroke-dashoffset="-199.43"/>
+              <circle cx="60" cy="60" r="46" stroke="#8b7cff" stroke-dasharray="37.57 289.03" stroke-dashoffset="-251.46"/>
+            </g>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-total">48.2k</div>
+            <div class="donut-sub">SESSIONS</div>
+          </div>
+        </div>
+        <div class="legend-list">
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-dot" style="background: var(--teal);"></span>Organic</span>
+            <span class="mono" style="color: var(--bone);">41%</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-dot" style="background: var(--fuchsia);"></span>Direct</span>
+            <span class="mono" style="color: var(--bone);">28%</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-dot" style="background: var(--amber);"></span>Referral</span>
+            <span class="mono" style="color: var(--bone);">18%</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-dot" style="background: var(--violet);"></span>Social</span>
+            <span class="mono" style="color: var(--bone);">13%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. MRR Goal Gauge Tile (1x1) -->
+      <article class="tile gauge-tile">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 100 100" width="112" height="112" aria-label="MRR goal 78 percent">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#262a35" stroke-width="9"/>
+            <!-- 78% of 2*pi*40 (251.33) = 196.04 -->
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#ec4899" stroke-width="9" stroke-linecap="round" stroke-dasharray="196.04 251.33" transform="rotate(-90 50 50)"/>
+          </svg>
+          <span class="gauge-pct">78%</span>
+        </div>
+        <p class="eyebrow">MRR GOAL - $120K</p>
+        <div class="gauge-current">$93.6k</div>
+      </article>
+
+      <!-- 7. Top Pages Table Tile (3x1 wide) -->
+      <article class="tile span-3x1">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;">Top pages</p>
+          <a href="#" class="view-all-link">View all</a>
+        </div>
+        <div class="table-scroll">
+          <table class="pages-table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th class="num">Views</th>
+                <th class="num">Conv.</th>
+                <th class="num">7-DAY TREND</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="page-path">/pricing</td>
+                <td class="num">18,420</td>
+                <td class="num">6.8%</td>
+                <td class="trend-cell">
+                  <svg viewBox="0 0 68 20"><polyline fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,16 14,14 26,15 38,9 52,7 66,3"/></svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="page-path">/</td>
+                <td class="num">14,910</td>
+                <td class="num">3.9%</td>
+                <td class="trend-cell">
+                  <svg viewBox="0 0 68 20"><polyline fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,15 14,13 26,11 38,12 52,8 66,5"/></svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="page-path">/blog/ai-agents</td>
+                <td class="num">9,280</td>
+                <td class="num">2.4%</td>
+                <td class="trend-cell">
+                  <svg viewBox="0 0 68 20"><polyline fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,5 14,7 26,6 38,11 52,13 66,16"/></svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="page-path">/signup</td>
+                <td class="num">6,145</td>
+                <td class="num">11.2%</td>
+                <td class="trend-cell">
+                  <svg viewBox="0 0 68 20"><polyline fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,17 14,15 26,12 38,10 52,6 66,3"/></svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="page-path">/docs</td>
+                <td class="num">4,830</td>
+                <td class="num">1.7%</td>
+                <td class="trend-cell">
+                  <svg viewBox="0 0 68 20"><polyline fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,6 14,8 26,10 38,9 52,14 66,15"/></svg>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Audiences View -->
+    <section class="bento-grid" id="view-audiences" aria-label="Audiences analytics" hidden>
+      <article class="tile tile-hero span-2x2">
+        <div class="tile-head">
+          <div>
+            <p class="eyebrow">ACTIVE AUDIENCE</p>
+            <div class="hero-metric-row">
+              <p class="hero-number">48,209</p>
+              <span class="delta-pill delta-up">&#9650; +8.1%</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="none" aria-label="Audience growth chart">
+            <defs>
+              <linearGradient id="audGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="48" y1="20" x2="552" y2="20" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="73" x2="552" y2="73" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="126" x2="552" y2="126" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="180" x2="552" y2="180" stroke="#262a35" stroke-width="1"/>
+            <text x="6" y="24" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">50k</text>
+            <text x="6" y="77" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">35k</text>
+            <text x="6" y="130" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">20k</text>
+            <text x="18" y="184" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">0</text>
+            <path d="M48,150 C120,138 180,115 240,104 C310,92 380,62 440,48 C490,36 520,28 552,22 L552,180 L48,180 Z" fill="url(#audGrad)"/>
+            <path d="M48,150 C120,138 180,115 240,104 C310,92 380,62 440,48 C490,36 520,28 552,22" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="48" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep 15</text>
+            <text x="278" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep 29</text>
+            <text x="512" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Oct 14</text>
+          </svg>
+        </div>
+      </article>
+      <article class="tile">
+        <p class="eyebrow">NEW SIGNUPS</p>
+        <p class="kpi-value">6,412</p>
+        <div><span class="delta-pill delta-up">&#9650; +12.4%</span></div>
+      </article>
+      <article class="tile">
+        <p class="eyebrow">30-DAY RETENTION</p>
+        <p class="kpi-value">68.4%</p>
+        <div><span class="delta-pill delta-up">&#9650; +2.1pt</span></div>
+      </article>
+      <article class="tile span-3x1">
+        <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Top User Segments</p>
+        <div class="table-scroll">
+          <table class="pages-table">
+            <thead><tr><th>Segment</th><th class="num">Users</th><th class="num">Retention</th><th class="num">Share</th></tr></thead>
+            <tbody>
+              <tr><td class="page-path">Returning Shoppers</td><td class="num">21,840</td><td class="num">74.2%</td><td class="num">45%</td></tr>
+              <tr><td class="page-path">Holiday Gift Buyers</td><td class="num">14,120</td><td class="num">61.8%</td><td class="num">29%</td></tr>
+              <tr><td class="page-path">VIP Rewards Tier</td><td class="num">8,490</td><td class="num">88.5%</td><td class="num">18%</td></tr>
+              <tr><td class="page-path">First-Time Visitors</td><td class="num">3,759</td><td class="num">31.0%</td><td class="num">8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Revenue View -->
+    <section class="bento-grid" id="view-revenue" aria-label="Revenue analytics" hidden>
+      <article class="tile tile-hero span-2x2">
+        <div class="tile-head">
+          <div>
+            <p class="eyebrow">NET REVENUE (30D)</p>
+            <div class="hero-metric-row">
+              <p class="hero-number">$128,940</p>
+              <span class="delta-pill delta-up">&#9650; +14.2%</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="none" aria-label="Revenue breakdown bars">
+            <line x1="48" y1="20" x2="552" y2="20" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="73" x2="552" y2="73" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="126" x2="552" y2="126" stroke="#262a35" stroke-width="1"/>
+            <line x1="48" y1="180" x2="552" y2="180" stroke="#262a35" stroke-width="1"/>
+            <rect x="70" y="90" width="48" height="90" rx="6" fill="#ec4899" opacity="0.55"/>
+            <rect x="150" y="72" width="48" height="108" rx="6" fill="#ec4899" opacity="0.65"/>
+            <rect x="230" y="64" width="48" height="116" rx="6" fill="#ec4899" opacity="0.75"/>
+            <rect x="310" y="48" width="48" height="132" rx="6" fill="#ec4899" opacity="0.85"/>
+            <rect x="390" y="34" width="48" height="146" rx="6" fill="#ec4899" opacity="0.92"/>
+            <rect x="470" y="22" width="48" height="158" rx="6" fill="#ec4899" opacity="1"/>
+            <text x="78" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">May</text>
+            <text x="158" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Jun</text>
+            <text x="238" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Jul</text>
+            <text x="318" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Aug</text>
+            <text x="398" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Sep</text>
+            <text x="478" y="206" fill="#6b7180" font-family="IBM Plex Mono, monospace" font-size="11">Oct</text>
+          </svg>
+        </div>
+      </article>
+      <article class="tile">
+        <p class="eyebrow">AVG ORDER VALUE</p>
+        <p class="kpi-value">$84.50</p>
+        <div><span class="delta-pill delta-up">&#9650; +5.2%</span></div>
+      </article>
+      <article class="tile">
+        <p class="eyebrow">REFUND RATE</p>
+        <p class="kpi-value">1.24%</p>
+        <div><span class="delta-pill delta-down">&#9660; -0.3pt</span></div>
+      </article>
+      <article class="tile span-3x1">
+        <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Revenue by Product Category</p>
+        <div class="table-scroll">
+          <table class="pages-table">
+            <thead><tr><th>Category</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Growth</th></tr></thead>
+            <tbody>
+              <tr><td class="page-path">Holiday Sets</td><td class="num">612</td><td class="num">$60,588</td><td class="num" style="color:var(--green);">+22.4%</td></tr>
+              <tr><td class="page-path">Lips &amp; Tints</td><td class="num">488</td><td class="num">$32,140</td><td class="num" style="color:var(--green);">+11.8%</td></tr>
+              <tr><td class="page-path">Face &amp; Glow</td><td class="num">341</td><td class="num">$24,890</td><td class="num" style="color:var(--green);">+9.1%</td></tr>
+              <tr><td class="page-path">Eyes</td><td class="num">192</td><td class="num">$11,322</td><td class="num" style="color:var(--rose);">-1.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Reports View -->
+    <section class="bento-grid" id="view-reports" aria-label="Reports" hidden>
+      <article class="tile span-3x1" style="grid-column: 1 / -1;">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Generated Reports</p>
+        </div>
+        <div class="table-scroll">
+          <table class="pages-table">
+            <thead><tr><th>Report Name</th><th class="num">Period</th><th class="num">Rows</th><th class="num">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="page-path">Monthly Revenue &amp; MRR Summary</td><td class="num">Oct 2026</td><td class="num">1,240</td><td class="num" style="color:var(--green);">Ready</td></tr>
+              <tr><td class="page-path">Audience Retention Cohort</td><td class="num">Q3 2026</td><td class="num">4,820</td><td class="num" style="color:var(--green);">Ready</td></tr>
+              <tr><td class="page-path">Top Pages Conversion Funnel</td><td class="num">Last 30d</td><td class="num">512</td><td class="num" style="color:var(--green);">Ready</td></tr>
+              <tr><td class="page-path">Holiday Set Inventory Forecast</td><td class="num">Q4 2026</td><td class="num">186</td><td class="num" style="color:var(--amber);">Scheduled</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Products Management View -->
+    <section class="bento-grid" id="view-products" aria-label="Products management" hidden>
+      <article class="tile span-3x1" style="grid-column: 1 / -1;">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Add New Product</p>
+        </div>
+        <form id="admin-add-product-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px;">
+          <input id="prod-title" type="text" required placeholder="Product title" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sunken);color:var(--bone);">
+          <input id="prod-category" type="text" required placeholder="Category (e.g. Lips)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sunken);color:var(--bone);">
+          <input id="prod-price" type="number" step="0.01" required placeholder="Price ($)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sunken);color:var(--bone);">
+          <input id="prod-stock" type="number" required placeholder="Stock" value="20" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sunken);color:var(--bone);">
+          <button type="submit" class="btn-primary" style="justify-content:center;">+ Add Product</button>
+        </form>
+      </article>
+
+      <article class="tile span-3x1" style="grid-column: 1 / -1;">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Product Catalog</p>
+        </div>
+        <div class="table-scroll">
+          <table class="pages-table" id="admin-products-table">
+            <thead>
+              <tr><th>Product</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th class="num">Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Orders & Profits View -->
+    <section class="bento-grid" id="view-orders" aria-label="Orders and profits" hidden>
+      <article class="tile span-3x1" style="grid-column: 1 / -1;">
+        <div class="tile-head">
+          <p class="eyebrow" style="color: var(--bone); text-transform: none; font-family: var(--font-ui); font-size: 14px; font-weight: 700;">Order Details &amp; Profits</p>
+        </div>
+        <div class="table-scroll">
+          <table class="pages-table" id="admin-orders-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Email</th><th>Items</th><th class="num">Total</th><th class="num">Status</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pulse-footer">
+    <span>&copy; <span id="pulse-copy-year">2026</span> Pinkglass Beauty Analytics.</span>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="tel:+18005550199">+1 (800) 555-0199</a>
+      <a href="mailto:hello@pinkglassbeauty.com">hello@pinkglassbeauty.com</a>
+      <a href="index.html">Storefront</a>
+    </div>
+  </footer>
+
+  <script>
+    // Focus search on '/' key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        const search = document.getElementById("pulse-search");
+        if (search) search.focus();
+      }
+    });
+
+    // Interactive segmented & mini-toggle controls
+    document.querySelectorAll(".segmented .seg-btn, .mini-toggle button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.parentElement;
+        group.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Light / Dark Mode Toggle
+    (function initPulseTheme() {
+      const THEME_KEY = "pulse_theme";
+      const btn = document.getElementById("theme-toggle-btn");
+      const sun = document.getElementById("theme-icon-sun");
+      const moon = document.getElementById("theme-icon-moon");
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          if (sun) sun.style.display = "none";
+          if (moon) moon.style.display = "block";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          if (sun) sun.style.display = "block";
+          if (moon) moon.style.display = "none";
+        }
+      }
+
+      const saved = localStorage.getItem(THEME_KEY) || "dark";
+      applyTheme(saved);
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          const next = isLight ? "dark" : "light";
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
+        });
+      }
+    })();
+
+    // Load real data from PINKGLASS SQLite backend (/api/products & /api/orders) with localStorage fallback
+    (async function loadRealStoreData() {
+      try {
+        let products = [];
+        let apiOrders = [];
+        try {
+          const [prodRes, ordRes] = await Promise.all([
+            fetch("/api/products"),
+            fetch("/api/orders")
+          ]);
+          if (prodRes.ok) products = await prodRes.json();
+          if (ordRes.ok) apiOrders = await ordRes.json();
+        } catch {}
+
+        if (!Array.isArray(products) || products.length === 0) {
+          try {
+            const rawProd = localStorage.getItem("pinkglass_v1_products");
+            if (rawProd) {
+              const parsedProd = JSON.parse(rawProd);
+              if (Array.isArray(parsedProd)) products = parsedProd;
+              else if (parsedProd && Array.isArray(parsedProd.data)) products = parsedProd.data;
+            }
+          } catch {}
+        }
+        let localOrders = [];
+        try {
+          const raw = localStorage.getItem("pinkglass_v1_orders");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) localOrders = parsed;
+            else if (parsed && Array.isArray(parsed.data)) localOrders = parsed.data;
+          }
+        } catch {}
+
+        const orderMap = new Map();
+        [...(Array.isArray(apiOrders) ? apiOrders : []), ...localOrders].forEach((o) => {
+          if (o && o.id && !orderMap.has(o.id)) {
+            orderMap.set(o.id, {
+              ...o,
+              customer: o.customer || o.customerName || "Guest",
+              items: Array.isArray(o.items) ? o.items : (Array.isArray(o.lineItems) ? o.lineItems : [])
+            });
+          }
+        });
+        const orders = Array.from(orderMap.values());
+
+        const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+        const revFormatted = "$" + totalRevenue.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+        // Update chart pointer tooltip & x-axis with real dates ending today
+        const now = new Date();
+        const fmtDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const todayLabel = fmtDate(now);
+        const mainTooltip = document.querySelector(".tooltip-chip");
+        if (mainTooltip) mainTooltip.textContent = `${todayLabel} - ${revFormatted}`;
+
+        // Update Overview x-axis labels (last 5 ticks: -28d, -21d, -14d, -7d, today)
+        const revTexts = document.querySelectorAll("#view-overview .tile-hero svg text");
+        if (revTexts.length >= 9) {
+          const offsets = [28, 21, 14, 7, 0];
+          for (let i = 0; i < 5; i++) {
+            const d = new Date(now);
+            d.setDate(now.getDate() - offsets[i]);
+            revTexts[4 + i].textContent = fmtDate(d);
+          }
+        }
+
+        document.querySelectorAll(".hero-number").forEach((el, idx) => {
+          if (idx === 0 || idx === 2) el.textContent = revFormatted;
+        });
+
+        // Update MRR Goal ($120k target)
+        const goalPct = Math.min(100, Math.round((totalRevenue / 120000) * 100));
+        const pctEl = document.querySelector(".gauge-pct");
+        const curEl = document.querySelector(".gauge-current");
+        if (pctEl) pctEl.textContent = `${goalPct}%`;
+        if (curEl) curEl.textContent = `$${(totalRevenue / 1000).toFixed(1)}k`;
+
+        // Update Live Activity with real orders
+        const actList = document.querySelector(".activity-list");
+        if (actList) {
+          if (orders.length === 0) {
+            actList.innerHTML = `<div class="activity-row"><div class="act-body"><div class="act-title" style="color:var(--muted);">No orders recorded yet</div><div class="act-time">Waiting for checkout</div></div></div>`;
+          } else {
+            actList.innerHTML = orders.slice(0, 8).map((o) => {
+              const initials = String(o.customer || "G").slice(0, 2).toUpperCase();
+              return `
+                <div class="activity-row">
+                  <span class="act-avatar">${initials}</span>
+                  <div class="act-body">
+                    <div class="act-title">Order ${o.id} · $${Number(o.total || 0).toFixed(2)}</div>
+                    <div class="act-time">${o.status || "Pending"}</div>
+                  </div>
+                  <span class="status-dot" style="background: var(--green);"></span>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+
+        // Update Revenue by Category from real products
+        const catBody = document.querySelector("#view-revenue tbody");
+        if (catBody && Array.isArray(products)) {
+          const byCat = {};
+          products.forEach((p) => {
+            const c = p.category || "Other";
+            if (!byCat[c]) byCat[c] = { count: 0, stockValue: 0 };
+            byCat[c].count += 1;
+            byCat[c].stockValue += (Number(p.price) || 0) * (Number(p.stock) || 0);
+          });
+          catBody.innerHTML = Object.entries(byCat).map(([cat, info]) => `
+            <tr>
+              <td class="page-path">${cat}</td>
+              <td class="num">${info.count} SKUs</td>
+              <td class="num">$${info.stockValue.toLocaleString("en-US", { maximumFractionDigits: 0 })}</td>
+              <td class="num" style="color:var(--green);">In Stock</td>
+            </tr>
+          `).join("");
+        }
+
+        // Update Audiences with real unique customers from orders
+        const uniqueCustomers = new Map();
+        orders.forEach((o) => {
+          const key = o.email || o.customer || "Guest";
+          const prev = uniqueCustomers.get(key) || { name: o.customer || "Guest", orders: 0, spent: 0 };
+          prev.orders += 1;
+          prev.spent += Number(o.total) || 0;
+          uniqueCustomers.set(key, prev);
+        });
+        const audHero = document.querySelector("#view-audiences .hero-number");
+        if (audHero) audHero.textContent = String(uniqueCustomers.size);
+        const audBody = document.querySelector("#view-audiences tbody");
+        if (audBody) {
+          if (uniqueCustomers.size === 0) {
+            audBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No customer orders yet</td></tr>`;
+          } else {
+            audBody.innerHTML = Array.from(uniqueCustomers.values()).map((c) => `
+              <tr>
+                <td class="page-path">${c.name}</td>
+                <td class="num">${c.orders}</td>
+                <td class="num">$${c.spent.toFixed(2)}</td>
+                <td class="num">Active</td>
+              </tr>
+            `).join("");
+          }
+        }
+
+        // Update Reports with real counts from store.db
+        const repBody = document.querySelector("#view-reports tbody");
+        if (repBody) {
+          repBody.innerHTML = `
+            <tr><td class="page-path">Product Catalog (store.db)</td><td class="num">Live</td><td class="num">${products.length}</td><td class="num" style="color:var(--green);">Ready</td></tr>
+            <tr><td class="page-path">Order History (store.db)</td><td class="num">Live</td><td class="num">${orders.length}</td><td class="num" style="color:var(--green);">Ready</td></tr>
+          `;
+        }
+
+        // Populate Products Management table
+        const prodTableBody = document.querySelector("#admin-products-table tbody");
+        if (prodTableBody) {
+          prodTableBody.innerHTML = products.map((p) => `
+            <tr>
+              <td class="page-path">${p.title}</td>
+              <td>${p.category || "Face"}</td>
+              <td class="num">$${Number(p.price || 0).toFixed(2)}</td>
+              <td class="num">${p.stock ?? 0}</td>
+              <td class="num">
+                <button type="button" class="btn-ghost" data-edit-prod="${p.id}" style="padding:3px 8px;font-size:11px;">Edit</button>
+                <button type="button" class="btn-ghost" data-del-prod="${p.id}" style="padding:3px 8px;font-size:11px;color:var(--rose);">Delete</button>
+              </td>
+            </tr>
+          `).join("");
+
+          prodTableBody.querySelectorAll("[data-edit-prod]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-edit-prod");
+              const newPrice = prompt("Enter new price ($):");
+              const newStock = prompt("Enter new stock:");
+              const patch = {};
+              if (newPrice !== null && newPrice.trim() !== "") patch.price = parseFloat(newPrice);
+              if (newStock !== null && newStock.trim() !== "") patch.stock = parseInt(newStock, 10);
+              if (Object.keys(patch).length > 0) {
+                await fetch(`/api/products/${id}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(patch)
+                });
+                location.reload();
+              }
+            });
+          });
+
+          prodTableBody.querySelectorAll("[data-del-prod]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-del-prod");
+              if (confirm("Delete this product?")) {
+                await fetch(`/api/products/${id}`, { method: "DELETE" });
+                location.reload();
+              }
+            });
+          });
+        }
+
+        // Add Product form handler
+        const addProdForm = document.getElementById("admin-add-product-form");
+        if (addProdForm && !addProdForm.dataset.bound) {
+          addProdForm.dataset.bound = "1";
+          addProdForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const title = document.getElementById("prod-title").value.trim();
+            const category = document.getElementById("prod-category").value.trim();
+            const price = parseFloat(document.getElementById("prod-price").value);
+            const stock = parseInt(document.getElementById("prod-stock").value, 10);
+            if (!title) return;
+            await fetch("/api/products", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ title, category, price, stock })
+            });
+            location.reload();
+          });
+        }
+
+        // Populate Orders & Profits table
+        const ordTableBody = document.querySelector("#admin-orders-table tbody");
+        if (ordTableBody) {
+          if (orders.length === 0) {
+            ordTableBody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;">No orders yet</td></tr>`;
+          } else {
+            ordTableBody.innerHTML = orders.map((o) => {
+              const itemsText = Array.isArray(o.items) && o.items.length > 0
+                ? o.items.map((it) => `${it.qty || 1}× ${it.title || "Item"}${it.shade ? ` (${it.shade})` : ""}`).join(", ")
+                : `${o.items || 1} item(s)`;
+              return `
+              <tr>
+                <td class="page-path">${o.id}</td>
+                <td>${o.customer || "Guest"}</td>
+                <td>${o.email || "-"}</td>
+                <td style="max-width:260px;white-space:normal;">${itemsText}</td>
+                <td class="num">$${Number(o.total || 0).toFixed(2)}</td>
+                <td class="num">
+                  <select data-order-status="${o.id}" style="background:var(--surface-sunken);color:var(--bone);border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:11px;">
+                    <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Shipped" ${o.status === "Shipped" ? "selected" : ""}>Shipped</option>
+                    <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+                  </select>
+                </td>
+              </tr>
+            `;
+            }).join("");
+
+            ordTableBody.querySelectorAll("[data-order-status]").forEach((sel) => {
+              sel.addEventListener("change", async () => {
+                const id = sel.getAttribute("data-order-status");
+                await fetch(`/api/orders/${encodeURIComponent(id)}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: sel.value })
+                });
+              });
+            });
+          }
+        }
+
+        // Reset graphs & KPI tiles to 0 baseline when no orders exist yet
+        if (orders.length === 0) {
+          document.querySelectorAll(".kpi-value").forEach((el) => {
+            el.textContent = el.textContent.includes("%") ? "0%" : "0";
+          });
+          document.querySelectorAll(".delta-pill").forEach((el) => {
+            el.textContent = "0%";
+          });
+          const tooltipChip = document.querySelector(".tooltip-chip");
+          if (tooltipChip) {
+            const todayStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+            tooltipChip.textContent = `${todayStr} - $0`;
+          }
+
+          // Flatten Revenue Hero area & line
+          const revPaths = document.querySelectorAll("#view-overview .tile-hero svg path");
+          if (revPaths.length >= 2) {
+            revPaths[0].setAttribute("d", "M48,180 L552,180 L552,180 L48,180 Z");
+            revPaths[1].setAttribute("d", "M48,180 L552,180");
+          }
+          const revMarker = document.querySelector("#view-overview .tile-hero svg circle");
+          if (revMarker) revMarker.setAttribute("cy", "180");
+          const anchoredTip = document.querySelector(".anchored-tooltip");
+          if (anchoredTip) anchoredTip.style.top = "58%";
+
+          // Flatten Active Users sparkline
+          const spark = document.querySelector("#view-overview .kpi-chart-bottom polyline");
+          if (spark) spark.setAttribute("points", "0,40 220,40");
+
+          // Flatten Conversion micro-bars
+          document.querySelectorAll("#view-overview .kpi-chart-bottom rect").forEach((r) => {
+            r.setAttribute("y", "40");
+            r.setAttribute("height", "4");
+          });
+
+          // Reset MRR Goal ring to 0%
+          const ring = document.querySelectorAll(".gauge-wrap circle")[1];
+          if (ring) ring.setAttribute("stroke-dasharray", "0 251.33");
+
+          // Flatten Audiences chart
+          const audPaths = document.querySelectorAll("#view-audiences svg path");
+          if (audPaths.length >= 2) {
+            audPaths[0].setAttribute("d", "M48,180 L552,180 L552,180 L48,180 Z");
+            audPaths[1].setAttribute("d", "M48,180 L552,180");
+          }
+
+          // Flatten Revenue monthly bars
+          document.querySelectorAll("#view-revenue svg rect").forEach((r) => {
+            r.setAttribute("y", "176");
+            r.setAttribute("height", "4");
+          });
+        }
+      } catch {
+        // Backend unavailable
+      }
+    })();
+
+    // Make all Pulse dashboard buttons & controls functional
+    (function initPulseInteractions() {
+      const copyYear = document.getElementById("pulse-copy-year");
+      if (copyYear) copyYear.textContent = new Date().getFullYear();
+
+      // Toast helper with success & error states
+      const toast = document.createElement("div");
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      toast.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:999;background:var(--surface-hero);color:var(--bone);border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--tile-shadow);opacity:0;pointer-events:none;transition:opacity 0.2s ease;";
+      document.body.appendChild(toast);
+      let toastTimer;
+      function showToast(msg, type = "info") {
+        toast.textContent = msg;
+        toast.style.borderColor = type === "error" ? "var(--rose)" : type === "success" ? "var(--green)" : "var(--border)";
+        toast.style.opacity = "1";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.style.opacity = "0"; }, 2600);
+      }
+      window.pulseToast = showToast;
+
+      // 1. Top Nav & Mobile Nav links (Overview, Audiences, Revenue, Products, Orders, Reports)
+      const pageTitle = document.querySelector(".page-title");
+      const pageSubtitle = document.querySelector(".page-subtitle");
+      const views = {
+        Overview: document.getElementById("view-overview"),
+        Audiences: document.getElementById("view-audiences"),
+        Revenue: document.getElementById("view-revenue"),
+        Products: document.getElementById("view-products"),
+        Orders: document.getElementById("view-orders"),
+        Reports: document.getElementById("view-reports")
+      };
+
+      const mobBtn = document.getElementById("pulse-mob-btn");
+      const mobNav = document.getElementById("pulse-mob-nav");
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener("click", () => {
+          const open = mobNav.hidden;
+          mobNav.hidden = !open;
+          mobBtn.setAttribute("aria-expanded", String(open));
+        });
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".nav-links .nav-link, .pulse-mob-nav .nav-link").forEach((l) => {
+          if (l.getAttribute("href") === "index.html") return;
+          l.classList.toggle("active", l.textContent.trim() === name);
+        });
+        Object.entries(views).forEach(([key, el]) => {
+          if (el) el.hidden = key !== name;
+        });
+        if (pageTitle) pageTitle.textContent = name;
+        if (pageSubtitle) pageSubtitle.textContent = `PRODUCT ANALYTICS - ${name.toUpperCase()} VIEW`;
+        if (mobNav) mobNav.hidden = true;
+        if (mobBtn) mobBtn.setAttribute("aria-expanded", "false");
+        showToast(`Switched to ${name}`);
+      }
+
+      document.querySelectorAll(".nav-links .nav-link, .pulse-mob-nav .nav-link").forEach((link) => {
+        if (link.getAttribute("href") === "index.html") return;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchTab(link.textContent.trim());
+        });
+      });
+
+      // 2. Search input filters Top Pages & Live Activity
+      const searchInput = document.getElementById("pulse-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          const q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll(".pages-table tbody tr").forEach((tr) => {
+            tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none";
+          });
+          document.querySelectorAll(".activity-row").forEach((row) => {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+          });
+        });
+      }
+
+      // 3. Date-range pill cycles ranges
+      const datePill = document.querySelector(".date-pill");
+      const ranges = ["Last 30 days", "Last 7 days", "Last 90 days"];
+      let rangeIdx = 0;
+      if (datePill) {
+        datePill.addEventListener("click", () => {
+          rangeIdx = (rangeIdx + 1) % ranges.length;
+          const span = datePill.querySelector("span");
+          if (span) span.textContent = ranges[rangeIdx];
+          showToast(`Date range: ${ranges[rangeIdx]}`);
+        });
+      }
+
+      // 4. Bell notification button
+      const bellBtn = document.querySelector('button[aria-label="Notifications"]');
+      if (bellBtn) {
+        bellBtn.addEventListener("click", () => {
+          const dot = bellBtn.querySelector(".bell-dot");
+          if (dot) dot.style.display = "none";
+          showToast("3 new events: 2 Pro upgrades, 1 payment alert");
+        });
+      }
+
+      // 5. Day / Week / Month segmented control
+      document.querySelectorAll(".segmented .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showToast(`Granularity set to ${btn.textContent.trim()}`);
+        });
+      });
+
+      // 6b. Reset Dashboard button (resets orders & analytics, preserves products)
+      const resetDashBtn = document.getElementById("reset-dashboard-btn");
+      if (resetDashBtn) {
+        resetDashBtn.addEventListener("click", async () => {
+          if (!confirm("Reset all dashboard analytics & orders? Products will NOT be deleted.")) return;
+          try {
+            await fetch("/api/orders", { method: "DELETE" });
+          } catch {}
+          try {
+            localStorage.removeItem("pinkglass_v1_orders");
+          } catch {}
+          location.reload();
+        });
+      }
+
+      // 6. Export button -> downloads real CSV
+      const exportBtn = Array.from(document.querySelectorAll(".btn-ghost")).find((b) => b.textContent.trim() === "Export");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const rows = [["Page", "Views", "Conv."]];
+          document.querySelectorAll(".pages-table tbody tr").forEach((tr) => {
+            const cells = tr.querySelectorAll("td");
+            if (cells.length >= 3) {
+              rows.push([cells[0].textContent.trim(), cells[1].textContent.trim(), cells[2].textContent.trim()]);
+            }
+          });
+          const csv = rows.map((r) => r.join(",")).join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "pulse-overview-export.csv";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("Exported pulse-overview-export.csv");
+        });
+      }
+
+      // 7. New dashboard button
+      const newDashBtn = document.querySelector(".btn-primary");
+      if (newDashBtn) {
+        newDashBtn.addEventListener("click", () => {
+          const name = prompt("Enter new dashboard name:", "Q4 Growth");
+          if (name && name.trim()) {
+            if (pageTitle) pageTitle.textContent = name.trim();
+            showToast(`Created dashboard "${name.trim()}"`);
+          }
+        });
+      }
+
+      // 8. Revenue 12M / 30D / 7D mini-toggle
+      const heroNum = document.querySelector(".hero-number");
+      const heroDelta = document.querySelector(".tile-hero .delta-pill");
+      const revMap = {
+        "12M": { val: "$1,420,800", delta: "▲ +31.4%" },
+        "30D": { val: "$128,940", delta: "▲ +14.2%" },
+        "7D": { val: "$34,120", delta: "▲ +6.8%" }
+      };
+      document.querySelectorAll(".mini-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.textContent.trim();
+          const data = revMap[key];
+          if (data && heroNum && heroDelta) {
+            heroNum.textContent = data.val;
+            heroDelta.textContent = data.delta;
+          }
+        });
+      });
+
+      // 9. View all link on Top pages
+      const viewAll = document.querySelector(".view-all-link");
+      if (viewAll) {
+        viewAll.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Showing all 5 top-performing pages");
+        });
+      }
+    })();
+
+    // Load real data from PINKGLASS SQLite backend (/api/products & /api/orders) with localStorage fallback
+    (async function loadRealStoreData() {
+      try {
+        let products = [];
+        let apiOrders = [];
+        try {
+          const [prodRes, ordRes] = await Promise.all([
+            fetch("/api/products"),
+            fetch("/api/orders")
+          ]);
+          if (prodRes.ok) products = await prodRes.json();
+          if (ordRes.ok) apiOrders = await ordRes.json();
+        } catch {}
+
+        if (!Array.isArray(products) || products.length === 0) {
+          try {
+            const rawProd = localStorage.getItem("pinkglass_v1_products");
+            if (rawProd) {
+              const parsedProd = JSON.parse(rawProd);
+              if (Array.isArray(parsedProd)) products = parsedProd;
+              else if (parsedProd && Array.isArray(parsedProd.data)) products = parsedProd.data;
+            }
+          } catch {}
+        }
+        let localOrders = [];
+        try {
+          const raw = localStorage.getItem("pinkglass_v1_orders");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) localOrders = parsed;
+            else if (parsed && Array.isArray(parsed.data)) localOrders = parsed.data;
+          }
+        } catch {}
+
+        const orderMap = new Map();
+        [...(Array.isArray(apiOrders) ? apiOrders : []), ...localOrders].forEach((o) => {
+          if (o && o.id && !orderMap.has(o.id)) {
+            orderMap.set(o.id, {
+              ...o,
+              customer: o.customer || o.customerName || "Guest",
+              items: Array.isArray(o.items) ? o.items : (Array.isArray(o.lineItems) ? o.lineItems : [])
+            });
+          }
+        });
+        const orders = Array.from(orderMap.values());
+
+        const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+        const revFormatted = "$" + totalRevenue.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+        // Update chart pointer tooltip & x-axis with real dates ending today
+        const now = new Date();
+        const fmtDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const todayLabel = fmtDate(now);
+        const mainTooltip = document.querySelector(".tooltip-chip");
+        if (mainTooltip) mainTooltip.textContent = `${todayLabel} - ${revFormatted}`;
+
+        // Update Overview x-axis labels (last 5 ticks: -28d, -21d, -14d, -7d, today)
+        const revTexts = document.querySelectorAll("#view-overview .tile-hero svg text");
+        if (revTexts.length >= 9) {
+          const offsets = [28, 21, 14, 7, 0];
+          for (let i = 0; i < 5; i++) {
+            const d = new Date(now);
+            d.setDate(now.getDate() - offsets[i]);
+            revTexts[4 + i].textContent = fmtDate(d);
+          }
+        }
+
+        document.querySelectorAll(".hero-number").forEach((el, idx) => {
+          if (idx === 0 || idx === 2) el.textContent = revFormatted;
+        });
+
+        // Update MRR Goal ($120k target)
+        const goalPct = Math.min(100, Math.round((totalRevenue / 120000) * 100));
+        const pctEl = document.querySelector(".gauge-pct");
+        const curEl = document.querySelector(".gauge-current");
+        if (pctEl) pctEl.textContent = `${goalPct}%`;
+        if (curEl) curEl.textContent = `$${(totalRevenue / 1000).toFixed(1)}k`;
+
+        // Update Live Activity with real orders
+        const actList = document.querySelector(".activity-list");
+        if (actList) {
+          if (orders.length === 0) {
+            actList.innerHTML = `<div class="activity-row"><div class="act-body"><div class="act-title" style="color:var(--muted);">No orders recorded yet</div><div class="act-time">Waiting for checkout</div></div></div>`;
+          } else {
+            actList.innerHTML = orders.slice(0, 8).map((o) => {
+              const initials = String(o.customer || "G").slice(0, 2).toUpperCase();
+              return `
+                <div class="activity-row">
+                  <span class="act-avatar">${initials}</span>
+                  <div class="act-body">
+                    <div class="act-title">Order ${o.id} · $${Number(o.total || 0).toFixed(2)}</div>
+                    <div class="act-time">${o.status || "Pending"}</div>
+                  </div>
+                  <span class="status-dot" style="background: var(--green);"></span>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+
+        // Update Revenue by Category from real products
+        const catBody = document.querySelector("#view-revenue tbody");
+        if (catBody && Array.isArray(products)) {
+          const byCat = {};
+          products.forEach((p) => {
+            const c = p.category || "Other";
+            if (!byCat[c]) byCat[c] = { count: 0, stockValue: 0 };
+            byCat[c].count += 1;
+            byCat[c].stockValue += (Number(p.price) || 0) * (Number(p.stock) || 0);
+          });
+          catBody.innerHTML = Object.entries(byCat).map(([cat, info]) => `
+            <tr>
+              <td class="page-path">${cat}</td>
+              <td class="num">${info.count} SKUs</td>
+              <td class="num">$${info.stockValue.toLocaleString("en-US", { maximumFractionDigits: 0 })}</td>
+              <td class="num" style="color:var(--green);">In Stock</td>
+            </tr>
+          `).join("");
+        }
+
+        // Update Audiences with real unique customers from orders
+        const uniqueCustomers = new Map();
+        orders.forEach((o) => {
+          const key = o.email || o.customer || "Guest";
+          const prev = uniqueCustomers.get(key) || { name: o.customer || "Guest", orders: 0, spent: 0 };
+          prev.orders += 1;
+          prev.spent += Number(o.total) || 0;
+          uniqueCustomers.set(key, prev);
+        });
+        const audHero = document.querySelector("#view-audiences .hero-number");
+        if (audHero) audHero.textContent = String(uniqueCustomers.size);
+        const audBody = document.querySelector("#view-audiences tbody");
+        if (audBody) {
+          if (uniqueCustomers.size === 0) {
+            audBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No customer orders yet</td></tr>`;
+          } else {
+            audBody.innerHTML = Array.from(uniqueCustomers.values()).map((c) => `
+              <tr>
+                <td class="page-path">${c.name}</td>
+                <td class="num">${c.orders}</td>
+                <td class="num">$${c.spent.toFixed(2)}</td>
+                <td class="num">Active</td>
+              </tr>
+            `).join("");
+          }
+        }
+
+        // Update Reports with real counts from store.db
+        const repBody = document.querySelector("#view-reports tbody");
+        if (repBody) {
+          repBody.innerHTML = `
+            <tr><td class="page-path">Product Catalog (store.db)</td><td class="num">Live</td><td class="num">${products.length}</td><td class="num" style="color:var(--green);">Ready</td></tr>
+            <tr><td class="page-path">Order History (store.db)</td><td class="num">Live</td><td class="num">${orders.length}</td><td class="num" style="color:var(--green);">Ready</td></tr>
+          `;
+        }
+
+        // Populate Products Management table
+        const prodTableBody = document.querySelector("#admin-products-table tbody");
+        if (prodTableBody) {
+          prodTableBody.innerHTML = products.map((p) => `
+            <tr>
+              <td class="page-path">${p.title}</td>
+              <td>${p.category || "Face"}</td>
+              <td class="num">$${Number(p.price || 0).toFixed(2)}</td>
+              <td class="num">${p.stock ?? 0}</td>
+              <td class="num">
+                <button type="button" class="btn-ghost" data-edit-prod="${p.id}" style="padding:3px 8px;font-size:11px;">Edit</button>
+                <button type="button" class="btn-ghost" data-del-prod="${p.id}" style="padding:3px 8px;font-size:11px;color:var(--rose);">Delete</button>
+              </td>
+            </tr>
+          `).join("");
+
+          prodTableBody.querySelectorAll("[data-edit-prod]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-edit-prod");
+              const newPrice = prompt("Enter new price ($):");
+              const newStock = prompt("Enter new stock:");
+              const patch = {};
+              if (newPrice !== null && newPrice.trim() !== "") patch.price = parseFloat(newPrice);
+              if (newStock !== null && newStock.trim() !== "") patch.stock = parseInt(newStock, 10);
+              if (Object.keys(patch).length > 0) {
+                await fetch(`/api/products/${id}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(patch)
+                });
+                location.reload();
+              }
+            });
+          });
+
+          prodTableBody.querySelectorAll("[data-del-prod]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-del-prod");
+              if (confirm("Delete this product?")) {
+                await fetch(`/api/products/${id}`, { method: "DELETE" });
+                location.reload();
+              }
+            });
+          });
+        }
+
+        // Add Product form handler
+        const addProdForm = document.getElementById("admin-add-product-form");
+        if (addProdForm && !addProdForm.dataset.bound) {
+          addProdForm.dataset.bound = "1";
+          addProdForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const title = document.getElementById("prod-title").value.trim();
+            const category = document.getElementById("prod-category").value.trim();
+            const price = parseFloat(document.getElementById("prod-price").value);
+            const stock = parseInt(document.getElementById("prod-stock").value, 10);
+            if (!title) return;
+            await fetch("/api/products", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ title, category, price, stock })
+            });
+            location.reload();
+          });
+        }
+
+        // Populate Orders & Profits table
+        const ordTableBody = document.querySelector("#admin-orders-table tbody");
+        if (ordTableBody) {
+          if (orders.length === 0) {
+            ordTableBody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;">No orders yet</td></tr>`;
+          } else {
+            ordTableBody.innerHTML = orders.map((o) => {
+              const itemsText = Array.isArray(o.items) && o.items.length > 0
+                ? o.items.map((it) => `${it.qty || 1}× ${it.title || "Item"}${it.shade ? ` (${it.shade})` : ""}`).join(", ")
+                : `${o.items || 1} item(s)`;
+              return `
+              <tr>
+                <td class="page-path">${o.id}</td>
+                <td>${o.customer || "Guest"}</td>
+                <td>${o.email || "-"}</td>
+                <td style="max-width:260px;white-space:normal;">${itemsText}</td>
+                <td class="num">$${Number(o.total || 0).toFixed(2)}</td>
+                <td class="num">
+                  <select data-order-status="${o.id}" style="background:var(--surface-sunken);color:var(--bone);border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:11px;">
+                    <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Shipped" ${o.status === "Shipped" ? "selected" : ""}>Shipped</option>
+                    <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+                  </select>
+                </td>
+              </tr>
+            `;
+            }).join("");
+
+            ordTableBody.querySelectorAll("[data-order-status]").forEach((sel) => {
+              sel.addEventListener("change", async () => {
+                const id = sel.getAttribute("data-order-status");
+                await fetch(`/api/orders/${encodeURIComponent(id)}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: sel.value })
+                });
+              });
+            });
+          }
+        }
+
+        // Reset graphs & KPI tiles to 0 baseline when no orders exist yet
+        if (orders.length === 0) {
+          document.querySelectorAll(".kpi-value").forEach((el) => {
+            el.textContent = el.textContent.includes("%") ? "0%" : "0";
+          });
+          document.querySelectorAll(".delta-pill").forEach((el) => {
+            el.textContent = "0%";
+          });
+          const tooltipChip = document.querySelector(".tooltip-chip");
+          if (tooltipChip) {
+            const todayStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+            tooltipChip.textContent = `${todayStr} - $0`;
+          }
+
+          // Flatten Revenue Hero area & line
+          const revPaths = document.querySelectorAll("#view-overview .tile-hero svg path");
+          if (revPaths.length >= 2) {
+            revPaths[0].setAttribute("d", "M48,180 L552,180 L552,180 L48,180 Z");
+            revPaths[1].setAttribute("d", "M48,180 L552,180");
+          }
+          const revMarker = document.querySelector("#view-overview .tile-hero svg circle");
+          if (revMarker) revMarker.setAttribute("cy", "180");
+          const anchoredTip = document.querySelector(".anchored-tooltip");
+          if (anchoredTip) anchoredTip.style.top = "58%";
+
+          // Flatten Active Users sparkline
+          const spark = document.querySelector("#view-overview .kpi-chart-bottom polyline");
+          if (spark) spark.setAttribute("points", "0,40 220,40");
+
+          // Flatten Conversion micro-bars
+          document.querySelectorAll("#view-overview .kpi-chart-bottom rect").forEach((r) => {
+            r.setAttribute("y", "40");
+            r.setAttribute("height", "4");
+          });
+
+          // Reset MRR Goal ring to 0%
+          const ring = document.querySelectorAll(".gauge-wrap circle")[1];
+          if (ring) ring.setAttribute("stroke-dasharray", "0 251.33");
+
+          // Flatten Audiences chart
+          const audPaths = document.querySelectorAll("#view-audiences svg path");
+          if (audPaths.length >= 2) {
+            audPaths[0].setAttribute("d", "M48,180 L552,180 L552,180 L48,180 Z");
+            audPaths[1].setAttribute("d", "M48,180 L552,180");
+          }
+
+          // Flatten Revenue monthly bars
+          document.querySelectorAll("#view-revenue svg rect").forEach((r) => {
+            r.setAttribute("y", "176");
+            r.setAttribute("height", "4");
+          });
+        }
+      } catch {
+        // Backend unavailable
+      }
+    })();
+  </script>
+</body>
+</html>
